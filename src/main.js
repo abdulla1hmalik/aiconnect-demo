@@ -10,7 +10,7 @@ import {
 // Get a free site key from https://plan.tensorpass.app/sites and replace the
 // placeholder below. It is a public key (safe to ship in frontend code);
 // free answers turn on once a real key is added.
-const SITE_KEY = 'tpk_YOUR_KEY_HERE';
+const SITE_KEY = 'tpk_qKmEsWoMOQPVJ_un9DHHVPIM';
 const SITE_KEY_CONFIGURED = !SITE_KEY.includes('YOUR_KEY_HERE');
 
 const SYSTEM_PROMPT = [
