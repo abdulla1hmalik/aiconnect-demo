@@ -120,7 +120,7 @@ Then create the TensorPass site key for the deployed domain, put it in
   (initialize, tools/list with annotations, tools/call, 405 on GET, health).
 - Verified locally against `wrangler dev` with real D1: ticket row created
   and read back; page checked at 390/768/1024/1440 px with no horizontal
-  overflow and no console errors. See `QA-REPORT.md`.
+  overflow and no console errors. See `QA-REPORT.md` and `AUDIT-REPORT.md` (2026-12-28 audit + quality upgrade: mobile nav, no-JS fallbacks, chat live-region/focus discipline, OG metadata).
 
 ## Known limitations
 
