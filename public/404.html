@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — NexaFlow</title>
+  <meta name="description" content="That page doesn't exist on the NexaFlow demo. Head back home or talk to the AI assistant.">
+  <meta name="theme-color" content="#0B1020">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .not-found {
+      min-height: 100svh;
+      display: grid; place-items: center;
+      padding: 48px 20px;
+      position: relative; z-index: 1;
+    }
+    .not-found-card {
+      max-width: 560px; width: 100%; text-align: center;
+      padding: clamp(36px, 7vw, 60px) clamp(24px, 6vw, 52px);
+      display: grid; justify-items: center; gap: 18px;
+    }
+    .not-found-code {
+      font-family: var(--font-head); font-weight: 800; letter-spacing: -0.04em;
+      font-size: clamp(4.2rem, 14vw, 6.5rem); line-height: 1;
+      background: linear-gradient(92deg, var(--mint), var(--blue));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .not-found-card .eyebrow { margin-bottom: 0; }
+    .not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+    .not-found-note { font-size: 0.9rem; color: var(--muted); max-width: 38em; }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <div class="glass not-found-card">
+      <a class="brand" href="/" aria-label="NexaFlow home">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="nexa-grad-404" x1="2" y1="30" x2="30" y2="2" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#9CEBDC"/><stop offset="1" stop-color="#91A9FF"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="29" height="29" rx="9" stroke="url(#nexa-grad-404)" stroke-width="2"/>
+          <path d="M10 22V10l12 12V10" stroke="url(#nexa-grad-404)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Nexa<em>Flow</em></span>
+      </a>
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <p class="eyebrow eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span> Page not found</p>
+      <h1 style="font-size: clamp(1.8rem, 5vw, 2.4rem);">This page took a wrong turn.</h1>
+      <p>The page you&rsquo;re looking for doesn&rsquo;t exist on the NexaFlow demo. The assistant, plans and showcase are all on the home page.</p>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/">Back to home</a>
+        <a class="btn btn-ghost" href="/#assistant">Talk to the AI assistant</a>
+      </div>
+      <p class="not-found-note">NexaFlow is a demonstration built with TensorPass AI Connect. Plans and prices are illustrative. Answers run on your own AI account.</p>
+    </div>
+  </main>
+</body>
+</html>
