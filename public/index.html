@@ -8,13 +8,21 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="NexaFlow — AI Business Assistant">
   <meta property="og:description" content="Plans explained, compared and costed by an assistant that runs on your own AI account, connected through TensorPass AI Connect.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NexaFlow — AI Business Assistant">
+  <meta name="twitter:description" content="Plans explained, compared and costed by an assistant that runs on your own AI account, connected through TensorPass AI Connect.">
+  <meta name="twitter:image" content="https://nexaflow.malikabdullah8405.workers.dev/og-image.png">
+  <meta property="og:url" content="https://nexaflow.malikabdullah8405.workers.dev/">
+  <meta property="og:image" content="https://nexaflow.malikabdullah8405.workers.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="canonical" href="https://nexaflow.malikabdullah8405.workers.dev/">
   <meta name="theme-color" content="#0B1020">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/manrope-latin-800-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin-400-normal.woff2">
   <link rel="stylesheet" href="/styles.css">
-  <noscript><style>.reveal { opacity: 1; transform: none; } .hero-line { transform: none; animation: none; }</style></noscript>
+  <script>document.documentElement.classList.add("js")</script>
   <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -58,7 +66,7 @@
         </h1>
         <p class="lead">
           NexaFlow&rsquo;s plans, explained, compared and costed by an assistant that runs on
-          <strong>your own AI account</strong> — connected in one click through TensorPass AI Connect.
+          <strong>your own AI account</strong> — connected through TensorPass AI Connect.
           No new account here, no answers made up on the spot: the assistant checks real NexaFlow
           business tools before it replies.
         </p>
@@ -66,7 +74,6 @@
           <a class="btn btn-primary btn-lg" href="#assistant"><i data-lucide="sparkles" aria-hidden="true"></i>Explore with AI</a>
           <a class="btn btn-ghost btn-lg" href="#plans">Explore plans<i data-lucide="arrow-right" aria-hidden="true"></i></a>
         </div>
-        <p class="hero-note"><i data-lucide="shield-check" aria-hidden="true"></i>Bring your AI wallet, TensorPass or OpenRouter account. You stay in control — nothing runs without you.</p>
         <ul class="hero-ticks">
           <li><i data-lucide="check" aria-hidden="true"></i>Runs on your AI account</li>
           <li><i data-lucide="check" aria-hidden="true"></i>Business tools over MCP</li>
@@ -111,11 +118,6 @@
           <span class="float-icon float-icon-blue"><i data-lucide="shield-check"></i></span>
           <span class="float-text"><strong>Approval required</strong><span>Support ticket waits for you</span></span>
         </div>
-        <div class="float-card float-card-plan" aria-hidden="true">
-          <span class="float-icon"><i data-lucide="wallet"></i></span>
-          <span class="float-text"><strong>Your AI account</strong><span>Connected via AI Connect</span></span>
-          <span class="float-dot"></span>
-        </div>
       </div>
     </section>
 
@@ -141,7 +143,7 @@
         </article>
         <article class="glass card reveal" style="--d:180ms">
           <div class="card-icon" aria-hidden="true"><i data-lucide="life-buoy"></i></div>
-          <h3>Get support fast</h3>
+          <h3>Support, with your approval</h3>
           <p>Stuck on something? Describe it and the assistant prepares a support ticket — but it only sends after you approve the exact details.</p>
           <span class="chip chip-mono"><i data-lucide="wrench" aria-hidden="true"></i>create_support_ticket</span>
         </article>
@@ -291,7 +293,7 @@
 
         <div class="slider-controls">
           <button type="button" class="slider-arrow slider-prev" aria-label="Previous showcase slide"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
-          <div class="slider-dots" aria-label="Choose a showcase slide"></div>
+          <div class="slider-dots" role="group" aria-label="Choose a showcase slide"></div>
           <span class="slider-count" aria-live="polite">1 / 5</span>
           <button type="button" class="slider-arrow slider-next" aria-label="Next showcase slide"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
         </div>
@@ -300,7 +302,7 @@
     </section>
 
     <!-- ── AI Assistant ─────────────────────────────────────── -->
-    <section class="section section-assistant wrap" id="assistant" aria-labelledby="assistant-heading">
+    <section class="section section-assistant wrap" id="assistant" aria-labelledby="assistant-heading" tabindex="-1">
       <div class="assistant-layout">
         <div class="assistant-copy reveal">
           <p class="eyebrow">AI Assistant</p>
@@ -340,18 +342,19 @@
             <p class="notice" id="siteKeyNotice" hidden></p>
             <p class="notice notice-error" id="chatError" role="alert" hidden></p>
 
-            <div class="connection-actions" id="connectionActions" aria-label="Connection options"></div>
+            <div class="connection-actions" id="connectionActions" role="group" aria-label="Connection options"></div>
 
-            <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation with the NexaFlow assistant">
+            <div class="messages" id="messages" role="log" aria-live="off" aria-label="Conversation with the NexaFlow assistant">
               <div class="msg msg-assistant">
                 <p>Hi — I can compare NexaFlow plans for your team size and budget, work out true annual costs, answer help questions, and prepare a support ticket for your approval. Connect your AI account above, then ask me anything.</p>
               </div>
             </div>
 
-            <p class="activity" id="activity" aria-live="polite"></p>
+            <p class="activity" id="activity" aria-hidden="true"></p>
+            <p class="sr-only" id="chatAnnouncer" role="status" aria-live="polite"></p>
             <div id="approvalSlot"></div>
 
-            <div class="chips" aria-label="Suggested questions">
+            <div class="chips" role="group" aria-label="Suggested questions">
               <button type="button" class="chip chip-question" data-question="Which plan fits a team of 12 with a $60 monthly budget?">Which plan fits a team of 12 with a $60 monthly budget?</button>
               <button type="button" class="chip chip-question" data-question="What would Growth cost per year for 3 years?">What would Growth cost per year for 3 years?</button>
               <button type="button" class="chip chip-question" data-question="How do I reset my password?">How do I reset my password?</button>
@@ -391,7 +394,7 @@
             <button type="button" class="btn btn-ghost btn-block" data-ask="Tell me about the Launch plan — who is it for, and what does it cost per year?"><i data-lucide="sparkles" aria-hidden="true"></i>Ask AI about Launch</button>
           </article>
           <article class="glass card plan plan-highlight reveal" style="--d:90ms">
-            <p class="plan-flag">Most popular</p>
+            <p class="plan-flag">Recommended for most teams</p>
             <h3>Growth</h3>
             <p class="plan-price">$49<span>/month</span></p>
             <p class="plan-tagline">For growing teams that need more room.</p>
@@ -537,7 +540,7 @@
 
         <div class="slider-controls">
           <button type="button" class="slider-arrow slider-prev" aria-label="Previous step"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
-          <div class="slider-dots" aria-label="Choose a step"></div>
+          <div class="slider-dots" role="group" aria-label="Choose a step"></div>
           <span class="slider-count" aria-live="polite">1 / 4</span>
           <button type="button" class="slider-arrow slider-next" aria-label="Next step"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
         </div>
