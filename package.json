@@ -1,0 +1,31 @@
+{
+  "name": "aiconnect-demo",
+  "version": "1.0.0",
+  "description": "NexaFlow — AI Business Assistant. A TensorPass AI Connect demonstration with a real MCP server (Cloudflare Workers + D1).",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=public/app.js",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "node --test \"test/*.test.mjs\"",
+    "db:migrate:local": "wrangler d1 migrations apply nexaflow --local",
+    "db:migrate:remote": "wrangler d1 migrations apply nexaflow --remote"
+  },
+  "keywords": [],
+  "author": "Malik Muhammad Abdullah",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/inter": "6.0.1",
+    "@fontsource/manrope": "6.0.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@tensorpass/aiconnect": "0.1.27",
+    "lucide": "1.96.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "puppeteer-core": "24.43.1",
+    "wrangler": "4.177.0"
+  },
+  "private": true,
+  "type": "module"
+}

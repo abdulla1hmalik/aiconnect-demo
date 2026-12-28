@@ -1,0 +1,21 @@
+# NexaFlow — AI Business Assistant (TensorPass AI Connect demo)
+name = "nexaflow"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Static frontend in public/; /api/* is handled by the worker itself.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# D1 database for support tickets.
+# Owner: create it once with `wrangler d1 create nexaflow`, then replace
+# database_id below with the id that command prints, and apply migrations
+# with `wrangler d1 migrations apply nexaflow --remote`.
+[[d1_databases]]
+binding = "DB"
+database_name = "nexaflow"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
