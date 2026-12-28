@@ -212,8 +212,16 @@ document.querySelectorAll('[data-slider]').forEach(initSlider);
 
   function setOpen(btn, open) {
     btn.setAttribute('aria-expanded', String(open));
-    btn.closest('.faq-item')?.classList.toggle('is-open', open);
+    const item = btn.closest('.faq-item');
+    item?.classList.toggle('is-open', open);
+    const region = item?.querySelector('.faq-a');
+    if (region) {
+      if (open) region.removeAttribute('inert');
+      else region.setAttribute('inert', '');
+    }
   }
+  // Closed answers start inert so they stay out of the accessibility tree.
+  questions.forEach((btn) => setOpen(btn, false));
 
   questions.forEach((btn, i) => {
     btn.addEventListener('click', () => {
@@ -692,6 +700,7 @@ function askApproval(request) {
       if (settled) return;
       settled = true;
       card.remove();
+      chatInput.focus({ preventScroll: true });
       setActivity(
         answer === 'approve'
           ? 'Ticket approved — sending…'
@@ -847,6 +856,13 @@ async function send(rawText, { echo = true } = {}) {
     }
     finishAllToolLines('finished');
     setActivity('');
+    const announcer = document.getElementById('chatAnnouncer');
+    if (announcer) {
+      const finalText = (answer || streamed || '').trim();
+      announcer.textContent = finalText
+        ? `Assistant replied: ${finalText.slice(0, 280)}`
+        : 'Assistant finished replying.';
+    }
   } catch (err) {
     if (streamEl && !streamed.trim()) streamEl.closest('.msg')?.remove();
     finishAllToolLines('stopped');
@@ -858,7 +874,11 @@ async function send(rawText, { echo = true } = {}) {
   } finally {
     hideTyping();
     setBusy(false);
-    chatInput.focus({ preventScroll: true });
+    // Only pull focus back if the user is already in the chat area.
+    const active = document.activeElement;
+    if (!active || active === document.body || active.closest?.('.chat-shell')) {
+      chatInput.focus({ preventScroll: true });
+    }
   }
 }
 
