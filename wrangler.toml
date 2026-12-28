@@ -17,5 +17,5 @@ not_found_handling = "404-page"
 [[d1_databases]]
 binding = "DB"
 database_name = "nexaflow"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "faf6cbd7-aa12-4aa7-801d-f6f9f76038f6"
 migrations_dir = "migrations"
